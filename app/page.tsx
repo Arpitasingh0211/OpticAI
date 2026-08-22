@@ -1,69 +1,47 @@
-import Image from "next/image";
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import { ArrowRight, Bot, Check, ChevronDown, CircleDot, Code2, Copy, FileCode2, GitBranch, Globe2, Menu, MessageSquareCode, Play, ScanSearch, Search, ShieldCheck, Sparkles, Terminal, Users, X, Zap } from "lucide-react";
+
+const features = [
+  [ScanSearch, "Real-time Analysis", "Instant feedback as you code, before small mistakes become expensive ones."], [Globe2, "Multi-language Support", "30+ programming languages, from TypeScript to Rust and everything in between."], [ShieldCheck, "Smart Issue Detection", "Find bugs, vulnerabilities, and code smells with useful context."], [CircleDot, "Quality Score", "See the health of a change at a glance with measurable quality signals."], [Check, "Best Practices", "Enforce standards that make sense for your stack and your team."], [Sparkles, "Instant Fixes", "Get one-click suggestions that explain the fix, not just apply it."], [Zap, "Performance Insights", "Identify bottlenecks and optimizations hiding in plain sight."], [ShieldCheck, "Security Scanning", "Catch vulnerabilities before they make it to production."],
+] as const;
+const languages = ["JavaScript", "TypeScript", "Python", "Java", "C++", "C#", "Go", "Rust", "Ruby", "PHP", "Swift", "Kotlin", "Dart", "Scala", "Perl", "Lua", "HTML", "CSS", "SQL", "Shell", "Dockerfile", "YAML", "JSON", "GraphQL"];
+const testimonials = [
+  ["Optic gives our PRs a second brain. The explanations are so clear that junior engineers use them to level up every day.", "Maya Chen", "VP Engineering, Northstar", "73% fewer bugs"],
+  ["We went from debating style in review to discussing the work that matters. It feels like getting our afternoons back.", "Jordan Ellis", "Founder, Kinetic", "60% faster merges"],
+  ["The security findings are the rare kind of alert you actually want to receive. Specific, calm, and immediately useful.", "Ari Okafor", "Staff Engineer, Arc", "20 issues caught"],
+];
+
+function useTyping(text: string) {
+  const [value, setValue] = useState("");
+  useEffect(() => { let index = 0; const timer = window.setInterval(() => { setValue(text.slice(0, index + 1)); index += 1; if (index === text.length) window.clearInterval(timer); }, 65); return () => window.clearInterval(timer); }, [text]);
+  return value;
+}
 
 export default function Home() {
-  return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
-  );
+  const [menuOpen, setMenuOpen] = useState(false); const [scroll, setScroll] = useState(0); const [code, setCode] = useState("const fetchUser = async (id) => {\n  const response = await fetch(`/api/users/${id}`);\n  return response.json();\n};"); const [analyzed, setAnalyzed] = useState(false); const [languageQuery, setLanguageQuery] = useState(""); const [testimonial, setTestimonial] = useState(0); const typedHeadline = useTyping("Intelligent Code Reviews, Instantly Free");
+  useEffect(() => { const onScroll = () => setScroll(Math.round((window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100)); window.addEventListener("scroll", onScroll, { passive: true }); return () => window.removeEventListener("scroll", onScroll); }, []);
+  useEffect(() => { const timer = window.setInterval(() => setTestimonial((value) => (value + 1) % testimonials.length), 6000); return () => window.clearInterval(timer); }, []);
+  const filteredLanguages = useMemo(() => languages.filter((language) => language.toLowerCase().includes(languageQuery.toLowerCase())), [languageQuery]);
+  const go = (id: string) => { document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }); setMenuOpen(false); };
+
+  return <div className="site-shell">
+    <div className="noise" /><div className="code-rain" aria-hidden="true">{'{ } ; < > / * const async => return map()'.repeat(5)}</div>
+    <header className={`site-header ${scroll > 3 ? "scrolled" : ""}`}><a className="brand" href="#top" aria-label="Optic AI home"><span className="brand-mark"><Code2 size={19} /></span><span>optic<span className="brand-accent">.</span>ai</span></a><nav className={menuOpen ? "main-nav is-open" : "main-nav"}><a onClick={() => go("features")}>Features</a><a onClick={() => go("workflow")}>How it works</a><a onClick={() => go("languages")}>Languages</a><a onClick={() => go("community")}>Community</a><a onClick={() => go("docs")}>Docs</a><a onClick={() => go("journal")}>Blog</a><a className="mobile-cta" onClick={() => go("start")}>Start Free <ArrowRight size={15} /></a></nav><button className="header-cta" onClick={() => go("start")}>Start Free <ArrowRight size={15} /></button><button className="menu-button" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen ? <X size={21} /> : <Menu size={21} />}</button><div className="scroll-progress" style={{ width: `${scroll}%` }} /></header>
+    <main id="top">
+      <section className="hero section-wrap"><div className="hero-orb orb-one" /><div className="hero-orb orb-two" /><div className="hero-copy reveal"><div className="eyebrow"><span className="live-dot" /> AI code review, reimagined</div><h1>{typedHeadline}<span className="cursor">_</span></h1><p className="hero-lede">AI-powered code analysis that catches bugs, enforces best practices, and improves code quality<span className="hero-free"> completely free forever.</span></p><div className="hero-actions"><button className="button button-primary magnetic" onClick={() => go("demo")}>Start Reviewing Free <ArrowRight size={17} /></button><button className="button button-secondary demo-pulse" onClick={() => go("demo")}><Play size={15} /> See Live Demo</button></div><div className="hero-note"><span className="avatar-stack"><i /><i /><i /></span><span>1,247+ developers already reviewing smarter</span></div></div><div className="review-window tilt-window reveal reveal-delay"><div className="window-top"><div className="window-dots"><i /><i /><i /></div><span>review.ts</span><span className="window-branch"><GitBranch size={13} /> main</span></div><div className="window-body"><div className="code-column"><div className="orbit-code">{'{ }'}</div><div className="code-line"><span>01</span><b><span className="purple">const</span> review = <span className="blue">optic</span>(code);</b></div><div className="code-line"><span>02</span><b><span className="purple">await</span> review.<span className="pink">analyze</span>();</b></div><div className="code-line issue-line"><span>03</span><b><span className="purple">return</span> review.<span className="pink">insights</span>;</b></div><div className="code-line"><span>04</span><b>  <span className="green">// better code, faster</span></b></div><div className="code-line"><span>05</span><b>{'}'}</b></div></div><aside className="finding-panel"><div className="finding-header"><Sparkles size={15} /> Optic found 3 things</div><div className="finding"><div className="severity coral">HIGH</div><div><strong>Line 03</strong><p>Return value could be undefined</p></div></div><div className="finding"><div className="severity amber">MEDIUM</div><div><strong>Line 02</strong><p>Consider handling the promise error</p></div></div><button className="fix-button">Apply suggested fixes <ArrowRight size={14} /></button></aside></div><div className="window-footer"><span><span className="status-pulse" /> Review complete</span><span>Score <strong>94</strong><span className="score-bar"><i /></span></span></div></div><div className="scroll-hint" onClick={() => go("free-banner")}><span>SCROLL TO EXPLORE</span><ChevronDown size={16} /></div></section>
+      <section id="free-banner" className="free-banner section-wrap"><div className="confetti">✓　✦　✓　✧　✓</div><div><div className="eyebrow"><span className="live-dot" /> Built for every builder</div><h2>100% Free Forever.</h2><p>Unlimited reviews, all features included, zero cost.</p></div><div className="trust-badges"><span><Check size={14} /> No limits</span><span><ShieldCheck size={14} /> Privacy first</span><span><Code2 size={14} /> Open source friendly</span></div><strong className="live-counter">1,247+ <small>developers already using Optic</small></strong></section>
+      <section id="features" className="content-section section-wrap"><div className="section-heading"><div><div className="eyebrow">A sharper second set of eyes</div><h2>Everything you need<br />to ship <em>better.</em></h2></div><p>Optic catches what slips through when your brain is tired and your diff is 800 lines long.</p></div><div className="feature-grid">{features.map(([Icon, title, copy], index) => <article className="feature-card" key={title}><div className="feature-icon"><Icon size={20} /></div><span className="feature-number">0{index + 1}</span><h3>{title}</h3><p>{copy}</p></article>)}</div></section>
+      <section id="demo" className="demo-section section-wrap"><div className="eyebrow">Try it yourself</div><div className="workflow-heading"><h2>See the signal<br /><em>in real time.</em></h2><p>Paste your code. Get a clear answer. No sign-up required.</p></div><div className="demo-window"><div className="editor-pane"><div className="pane-label"><FileCode2 size={15} /> untitled.ts <span>EDITABLE</span></div><textarea value={code} onChange={(event) => { setCode(event.target.value); setAnalyzed(false); }} spellCheck={false} aria-label="Editable code sample" /><div className="analysis-footer"><button className="button button-primary" onClick={() => setAnalyzed(true)}><Sparkles size={15} /> Analyze Code</button><span>{analyzed ? "Analysis complete" : "Ready when you are"}</span></div></div><div className="analysis-pane"><div className="pane-label"><Bot size={15} /> optic analysis <span className={analyzed ? "analysis-state done" : "analysis-state"}>{analyzed ? "COMPLETE" : "WAITING"}</span></div>{analyzed ? <div className="analysis-results"><div className="result result-coral"><strong>HIGH · Potential runtime error</strong><p><b>Line 3:</b> `response.json()` can fail silently. Add a response status check before parsing.</p><button>Apply Fix <ArrowRight size={13} /></button></div><div className="result result-mint"><strong>GOOD · Async pattern detected</strong><p>Your function uses a clean async pattern. Add a typed response for stronger guarantees.</p></div></div> : <div className="analysis-empty"><Sparkles size={26} /><p>Run analysis to see<br />thoughtful feedback here.</p><span>● ● ●</span></div>}</div></div></section>
+      <section id="workflow" className="workflow-section"><div className="section-wrap"><div className="eyebrow">From diff to done</div><div className="workflow-heading"><h2>Three steps to<br /><em>clearer code.</em></h2><p>A little more thoughtfulness between a pull request and a confident yes.</p></div><div className="steps"><div className="step"><span>01</span><div><div className="step-icon">📝</div><h3>Paste Your Code</h3><p>Insert any code snippet or connect your repository in seconds.</p></div></div><div className="step active"><span>02</span><div><div className="step-icon">🤖</div><h3>AI Analyzes</h3><p>Gemini 2.0 Flash maps intent, patterns, edge cases, and standards.</p></div></div><div className="step"><span>03</span><div><div className="step-icon">📊</div><h3>Get Instant Feedback</h3><p>Detailed reviews with context and fixes you can actually trust.</p></div></div></div></div></section>
+      <section id="languages" className="languages-section section-wrap"><div className="section-heading"><div><div className="eyebrow">Speaks your language</div><h2>One reviewer.<br /><em>Every stack.</em></h2></div><div className="language-search"><Search size={16} /><input placeholder="Find a language" value={languageQuery} onChange={(event) => setLanguageQuery(event.target.value)} /></div></div><div className="language-grid">{filteredLanguages.map((language, index) => <div className="language-card" key={language}><span className={`language-logo logo-${index % 5}`}>{language.slice(0, 2)}</span><span>{language}</span><div className="popularity"><i style={{ width: `${Math.max(28, 96 - index * 3)}%` }} /></div></div>)}</div><p className="more-languages">+ more coming soon <span className="live-dot" /></p></section>
+      <section id="community" className="impact-section"><div className="section-wrap"><div className="eyebrow">The community impact</div><div className="impact-heading"><h2>Better code,<br /><em>compounded.</em></h2><p>Every review makes the next one smarter. Here&apos;s what the community has built together.</p></div><div className="impact-stats"><div><Users size={20} /><strong>124,567</strong><span>Reviews completed</span></div><div><Globe2 size={20} /><strong>37</strong><span>Languages supported</span></div><div><ShieldCheck size={20} /><strong>89,234</strong><span>Issues found</span></div><div><Sparkles size={20} /><strong>15,678</strong><span>Developers using Optic</span></div></div><div className="activity"><span className="live-dot" /> LIVE ACTIVITY <p>Priya in London just reviewed <b>checkout.tsx</b> · 12 sec ago</p><p>Mateo in Buenos Aires found a <b>security issue</b> · 28 sec ago</p></div></div></section>
+      <section id="stories" className="stories-section section-wrap"><div className="eyebrow">Proof in the pull request</div><div className="section-heading"><h2>Small changes.<br /><em>Big outcomes.</em></h2><p>Real teams using a clearer way to review the work they care about.</p></div><div className="story-grid"><article className="story-card"><span className="story-tag">STARTUP SUCCESS</span><h3>73% fewer bugs<br />in two weeks.</h3><div className="metric-bars"><span><i style={{ width: "90%" }} />Before · 45 bugs / month</span><span><i style={{ width: "24%" }} />After · 12 bugs / month</span></div><p>“We stopped shipping the same bug twice.”</p></article><article className="story-card story-purple"><span className="story-tag">OPEN SOURCE</span><h3>60% faster<br />merge times.</h3><div className="metric-bars"><span><i style={{ width: "85%" }} />Before · 7 days</span><span><i style={{ width: "34%" }} />After · 2.8 days</span></div><p>“Review is finally part of the flow.”</p></article><article className="story-card story-mint"><span className="story-tag">ENTERPRISE TEAM</span><h3>20 vulnerabilities<br />caught early.</h3><div className="metric-bars"><span><i style={{ width: "88%" }} />Before · 23 / month</span><span><i style={{ width: "18%" }} />After · 3 / month</span></div><p>“Our release confidence is different now.”</p></article></div></section>
+  <section id="docs" className="integrations-section"><div className="section-wrap"><div className="eyebrow">Plays well with others</div><div className="section-heading"><h2>Your stack,<br /><em>connected.</em></h2><p>Bring Optic into the tools your team already knows and loves.</p></div><div className="integration-grid"><div className="integration-card"><Code2 size={27} /><h3>GitHub</h3><p>Review every pull request automatically.</p><span>View integration <ArrowRight size={13} /></span></div><div className="integration-card"><Code2 size={27} /><h3>VS Code</h3><p>Thoughtful feedback in your editor.</p><span>Coming soon <CircleDot size={12} /></span></div><div className="integration-card"><MessageSquareCode size={27} /><h3>Slack</h3><p>Keep the whole team in the loop.</p><span>View integration <ArrowRight size={13} /></span></div><div className="integration-card"><Terminal size={27} /><h3>REST API</h3><p>Build your own review workflow.</p><button onClick={() => navigator.clipboard?.writeText("https://api.optic.ai/v1/review")}><Copy size={13} /> Copy endpoint</button></div></div></div></section>
+  <section id="testimonials" className="testimonial-section section-wrap"><div className="testimonial-mark">“</div><div className="testimonial-copy"><div className="eyebrow">From people who ship</div><blockquote>{testimonials[testimonial][0]}</blockquote><div className="testimonial-person"><span className="testimonial-avatar">{testimonials[testimonial][1][0]}</span><span><b>{testimonials[testimonial][1]}</b><small>{testimonials[testimonial][2]}</small></span><strong>{testimonials[testimonial][3]}</strong></div><div className="testimonial-dots">{testimonials.map((_, index) => <button className={index === testimonial ? "active" : ""} key={index} onClick={() => setTestimonial(index)} aria-label={`Show testimonial ${index + 1}`} />)}</div></div></section>
+  <section id="start" className="closing-section section-wrap"><div className="closing-glow" /><div className="eyebrow">Your next best review</div><h2>Ready to write<br /><em>better code today?</em></h2><p>Join thousands of developers improving their code quality with our free AI reviewer.</p><button className="button button-primary magnetic" onClick={() => go("demo")}>Start Reviewing for Free <ArrowRight size={17} /></button><small>No credit card. No limits. Just better code.</small></section>
+  </main>
+  <footer id="journal" className="site-footer section-wrap"><a className="brand" href="#top"><span className="brand-mark"><Code2 size={19} /></span><span>optic<span className="brand-accent">.</span>ai</span></a><span>Thoughtful tools for thoughtful teams.</span><div className="footer-links"><a href="#features">Product</a><a href="#community">Community</a><a href="#docs">Resources</a><a href="mailto:hello@optic.ai">Contact</a></div><span className="copyright">© {new Date().getFullYear()} Optic AI</span><button className="back-top" onClick={() => go("top")} aria-label="Back to top"><ArrowRight size={15} /></button></footer>
+  </div>;
 }
